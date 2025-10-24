@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Date Invitation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary-color: #b30059;
+    --secondary-color: #ff99cc;
+    --light-pink: #ffe6f0;
+    --dark-pink: #e60073;
+    --text-color: #333;
+    --white: #fff;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background-color: #fff7f9;
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+    background-image: linear-gradient(to bottom, #fff7f9, #ffe6f0);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff99cc' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    z-index: -1;
+  }
+  
+  h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+    margin-top: 20px;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+  }
+  
+  h3 {
+    color: var(--primary-color);
+    margin: 25px 0 15px;
+  }
+  
+  .button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border: none;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+  
+  .button:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+  }
+  
+  @keyframes ripple {
+    0% {
+      transform: scale(0, 0);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(20, 20);
+      opacity: 0;
+    }
+  }
+  
+  .button:hover {
+    background-color: var(--dark-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    animation: fadeIn 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+    color: var(--dark-pink);
+  }
+  
+  .choice {
+    display: block;
+    background-color: var(--light-pink);
+    border: 2px solid #ffb3d9;
+    border-radius: 12px;
+    margin: 15px auto;
+    padding: 18px;
+    max-width: 600px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    position: relative;
+  }
+  
+  .choice:hover {
+    background-color: #ffd6eb;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .selected {
+    border-color: var(--primary-color);
+    background-color: #ffcce0;
+    box-shadow: 0 0 0 3px rgba(179, 0, 89, 0.2);
+  }
+  
+  .choice i {
+    margin-right: 10px;
+    color: var(--primary-color);
+  }
+  
+  .choice strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+  
+  hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ffb3d9, transparent);
+    margin: 30px 0;
+  }
+  
+  ol, ul {
+    text-align: left;
+    display: inline-block;
+    margin: 20px 0;
+  }
+  
+  li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  
+  p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  
+  .heart {
+    color: var(--primary-color);
+    animation: pulse 2s infinite;
+    display: inline-block;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  .floating-heart {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 153, 204, 0.5);
+    animation: float 15s infinite linear;
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  
+  .confetti {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background-color: var(--secondary-color);
+    opacity: 0;
+    z-index: 1000;
+  }
+  
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
+    
+    h1 {
+      font-size: 1.8rem;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    .section {
+      padding: 20px;
+    }
+    
+    .choice {
+      padding: 15px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.5rem;
+    }
+    
+    h2 {
+      font-size: 1.3rem;
+    }
+    
+    .button {
+      padding: 12px 24px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="section">
+  <h1><span class="heart">💌</span> You're Invited to a Romantic Date with a Sexy Chilean</h1>
+  <p>Congratulations! You've been selected for an exclusive romantic experience, carefully curated by <strong>Fe</strong>.</p>
+  <button class="button" onclick="showPage('page2')">Begin Application <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="section hidden">
+  <h2>Choose the Romantic Time That Best Suits Your Needs</h2>
+  <p><strong>Disclaimer:</strong> Sleepover is included. Non-negotiable.</p>
+
+  <hr>
+  <h3><i class="fas fa-utensils"></i> Option 1: Friday, 5 PM — Fancy-ish Dinner <span class="heart">🍷</span></h3>
+  <p>Select your preferred setting:</p>
+
+  <div class="choice" onclick="selectOption(this, 'Friday, 5 PM — Il Mulino NYC – Boca Raton')">
+    <strong><i class="fas fa-star"></i> Il Mulino NYC – Boca Raton</strong>
+    <a href="https://www.imny.com/location/boca-raton/#sunset-menu" target="_blank">Browse the Sunset Menu here</a>
+  </div>
+
+  <div class="choice" onclick="selectOption(this, 'Friday, 5 PM — City Cellar – West Palm Beach')">
+    <strong><i class="fas fa-wine-glass-alt"></i> City Cellar – West Palm Beach</strong>
+    <a href="https://www.citycellarwpb.com/_files/ugd/5e0d1a_23e1e53d08fa44a4906c5de40e12f374.pdf" target="_blank">View the Dinner Menu here</a>
+  </div>
+
+  <div class="choice" onclick="selectOption(this, 'Friday, 5 PM — Restaurant of your choice')">
+    <strong><i class="fas fa-map-marker-alt"></i> A restaurant of your choice</strong>
+  </div>
+
+  <hr>
+  <h3><i class="fas fa-cocktail"></i> Or… stay in: Homemade Cocktails + Games <span class="heart">🍸🎲</span></h3>
+  <div class="choice" onclick="selectOption(this, 'Friday, 5 PM — Homemade Cocktails + Games')">
+    <strong><i class="fas fa-home"></i> Homemade Cocktails + Games</strong>
+    <p><em>Menu:</em> Pisco Sour, Cosmopolitan, Margarita</p>
+    <p>(All suggestions welcome — bartender is flexible.)</p>
+  </div>
+
+  <hr>
+  <h3><i class="fas fa-coffee"></i> Option 2: Saturday, 11 AM — Brunch <span class="heart">🥞</span></h3>
+  <p>Pick your spot:</p>
+
+  <div class="choice" onclick="selectOption(this, 'Saturday, 11 AM — Café Bastille – Downtown')">
+    <strong><i class="fas fa-bread-slice"></i> Café Bastille – Downtown</strong>
+    <a href="https://www.cafebastilledowntown.com/menu" target="_blank">View the Menu here</a>
+  </div>
+
+  <div class="choice" onclick="selectOption(this, 'Saturday, 11 AM — Brandon\'s Bistro')">
+    <strong><i class="fas fa-egg"></i> Brandon's Bistro</strong>
+    <a href="https://menu.miami/80b9d31d" target="_blank">See the Menu here</a>
+  </div>
+
+  <div class="choice" onclick="selectOption(this, 'Saturday, 11 AM — Restaurant of your choice')">
+    <strong><i class="fas fa-search-location"></i> A restaurant of your choice</strong>
+  </div>
+
+  <button class="button" onclick="goToTerms()">Continue <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="section hidden">
+  <h2>Terms & Conditions</h2>
+  <p>By continuing, you agree to the following legally binding terms:</p>
+  <ol>
+    <li>You will grant <strong>Fe</strong> romantic kisses whenever she requests them.</li>
+    <li>You will maintain romantic behavior, including (but not limited to):
+      <ul>
+        <li>Holding hands</li>
+        <li>Complimenting Fe's beauty</li>
+        <li>Laughing at all of Fe's jokes</li>
+        <li>Verbally acknowledging that Fe is, in fact, funny</li>
+        <li>Providing hugs as needed</li>
+      </ul>
+    </li>
+    <li>Romantic activity of a sexual nature is <strong>NOT required</strong>, but it is <strong>very much appreciated.</strong></li>
+  </ol>
+
+  <button class="button" onclick="acceptTerms()"><i class="fas fa-check"></i> Accept Terms and Continue</button><br><br>
+  <button class="button" style="background-color:#ccc; color:#333;" onclick="showPage('declined')"><i class="fas fa-times"></i> Decline Terms (don't even try this button)</button>
+</div>
+
+<!-- ACCEPTED PAGE -->
+<div id="accepted" class="section hidden">
+  <h2><span class="heart">💖</span> Confirmation Successful!</h2>
+  <p>Your romantic date with <strong>Fe</strong> has been booked.</p>
+  <div style="background: #ffe6f0; padding: 20px; border-radius: 12px; margin: 20px 0;">
+    <p><strong>Details:</strong></p>
+    <p><i class="far fa-calendar-alt"></i> <span id="dateTime"></span><br>
+       <i class="fas fa-map-marker-alt"></i> <span id="location"></span><br>
+       <i class="fas fa-bed"></i> Sleepover included — pack accordingly.</p>
+  </div>
+  <p><em>type shi...</em></p>
+</div>
+
+<!-- DECLINED PAGE -->
+<div id="declined" class="section hidden">
+  <h2><i class="fas fa-exclamation-triangle"></i> Oops! Looks like you pressed the wrong button.</h2>
+  <p>Try again.</p>
+  <button class="button" onclick="showPage('page3')"><i class="fas fa-arrow-left"></i> Return to Terms & Conditions</button>
+</div>
+
+<script>
+let selectedOption = "";
+
+// Create floating hearts
+function createFloatingHearts() {
+  const container = document.getElementById('floatingHearts');
+  const hearts = ['💖', '💕', '💗', '💓', '💘'];
+  
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDelay = Math.random() * 15 + 's';
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    container.appendChild(heart);
+  }
+}
+
+function showPage(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  
+  // Scroll to top when changing pages
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectOption(element, optionText) {
+  selectedOption = optionText;
+  document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+  element.classList.add('selected');
+}
+
+function goToTerms() {
+  if (!selectedOption) {
+    alert("Please select one romantic option first 💕");
+    return;
+  }
+  showPage('page3');
+}
+
+function acceptTerms() {
+  const details = selectedOption.split(" — ");
+  document.getElementById("dateTime").textContent = details[0] || "[Date and Time Selected]";
+  document.getElementById("location").textContent = details[1] || "[Location or Restaurant Name]";
+  showPage('accepted');
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+  createFloatingHearts();
+});
+</script>
+
+</body>
+</html>
